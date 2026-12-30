@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name               ChatGPT Exporter
-// @name:zh-CN         ChatGPT Exporter
-// @name:zh-TW         ChatGPT Exporter
+// @name:zh-CN         ChatGPT Exporter 无附件内嵌版
+// @name:zh-TW         ChatGPT Exporter 無附件內嵌版
 // @namespace          pionxzh
 // @version            2.45.0
 // @author             pionxzh
 // @description        Export ChatGPT conversations with one click — backup & share effortlessly!
-// @description:zh-CN  一键导出 ChatGPT 对话，轻松备份与分享
-// @description:zh-TW  一鍵導出 ChatGPT 對話，輕鬆備份與分享
+// @description:zh-CN  一键导出 ChatGPT 对话（固定不内嵌附件）
+// @description:zh-TW  一鍵導出 ChatGPT 對話（固定不內嵌附件）
 // @license            MIT
 // @icon               https://chatgpt.com/favicon.ico
 // @match              https://chat.openai.com/

@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name               ChatGPT Exporter
-// @name:zh-CN         ChatGPT Exporter
-// @name:zh-TW         ChatGPT Exporter
+// @name:zh-CN         ChatGPT Exporter 附件内嵌版
+// @name:zh-TW         ChatGPT Exporter 附件內嵌版
 // @namespace          pionxzh
 // @version            2.46.0
 // @author             pionxzh
 // @description        Export ChatGPT conversations with one click — backup & share effortlessly!
-// @description:zh-CN  一键导出 ChatGPT 对话，轻松备份与分享
-// @description:zh-TW  一鍵導出 ChatGPT 對話，輕鬆備份與分享
+// @description:zh-CN  一键导出 ChatGPT 对话（固定内嵌附件）
+// @description:zh-TW  一鍵導出 ChatGPT 對話（固定內嵌附件）
 // @license            MIT
 // @icon               https://chatgpt.com/favicon.ico
 // @match              https://chat.openai.com/
@@ -14893,7 +14893,7 @@
 			return false;
 		}
 		const chatId = await getCurrentChatId();
-		const rawConversation = await fetchConversation(chatId);
+		const rawConversation = await withAttachmentAssets(await fetchConversation(chatId));
 		downloadFile(getFileNameWithFormat(fileNameFormat, "json", {
 			title: rawConversation.title || "ChatGPT Conversation",
 			chatId
@@ -14962,7 +14962,11 @@
 			part: partIndex,
 			total: totalParts
 		} : void 0;
-		const content = conversationToJson(apiConversations);
+		const prepared = [];
+		for (const conversation of apiConversations) {
+			prepared.push(await withAttachmentAssets(conversation));
+		}
+		const content = conversationToJson(prepared);
 		downloadFile(buildJsonBatchFileName(projectName, partInfo), "application/json", content);
 		return {
 			succeeded: apiConversations,
@@ -14984,7 +14988,8 @@
 				const assets = new Map();
 				const files = new Map();
 				const skippedFiles = [];
-				let prepared = extractImages ? await extractImageFiles(rawConversation, assets) : rawConversation;
+				let prepared = await withAttachmentAssets(rawConversation);
+				if (extractImages) prepared = await extractImageFiles(prepared, assets);
 				if (filesEnabled) prepared = await saveConversationFiles(prepared, files, skippedFiles);
 				return {
 					fileName: getFileNameWithFormat(fileNameFormat, "json", {
